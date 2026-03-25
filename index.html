@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarush Kumar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0e0e0e;
+    --white: #f5f3ee;
+    --cream: #ede9e0;
+    --accent: #c8502a;
+    --accent2: #1a3a5c;
+    --muted: #7a7570;
+    --card-bg: #ffffff;
+    --border: #ddd9d0;
+    --tag-bg: #f0ece4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--white); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 60px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--white); z-index: 100;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+
+  .hero {
+    padding: 100px 60px 80px; max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: 62px; font-weight: 800; line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 24px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-desc { color: var(--muted); font-size: 17px; line-height: 1.75; margin-bottom: 36px; font-weight: 300; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--black); color: var(--white); padding: 14px 28px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.2s; }
+  .hero-cta:hover { background: var(--accent); }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; }
+  .stat-card:first-child { background: var(--accent2); color: var(--white); border-color: var(--accent2); grid-column: span 2; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+  .stat-card:first-child .stat-num { color: #a8c4e0; }
+  .stat-label { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .stat-card:first-child .stat-label { color: rgba(255,255,255,0.6); }
+
+  section { padding: 80px 60px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 48px; line-height: 1.15; }
+  .full-divider { width: 100%; height: 1px; background: var(--border); }
+
+  .case-study { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 32px; }
+  .cs-header { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 24px; padding: 40px 44px 32px; border-bottom: 1px solid var(--border); }
+  .cs-type { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .cs-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.25; }
+  .cs-desc { color: var(--muted); font-size: 15px; font-weight: 300; max-width: 560px; }
+  .cs-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .tag { background: var(--tag-bg); border: 1px solid var(--border); color: var(--black); font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+  .cs-number { font-family: 'Syne', sans-serif; font-size: 80px; font-weight: 800; color: var(--cream); line-height: 1; user-select: none; }
+  .cs-body { padding: 40px 44px; }
+  .cs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+  .cs-section-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--black); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
+  .cs-text { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.7; }
+  .cs-text p { margin-bottom: 8px; }
+  .cs-text strong { color: var(--black); font-weight: 500; }
+
+  .cs-results { background: var(--black); border-radius: 12px; padding: 32px 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+  .result-item { text-align: center; }
+  .result-num { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: #a8c4e0; line-height: 1; margin-bottom: 8px; }
+  .result-label { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 400; line-height: 1.4; }
+
+  .insight-box { background: #f0f7f4; border-left: 3px solid #2e7d5e; border-radius: 0 8px 8px 0; padding: 16px 20px; margin-top: 20px; }
+  .insight-box strong { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #2e7d5e; display: block; margin-bottom: 6px; }
+  .insight-box p { font-size: 13px; color: #3a5a4e; line-height: 1.6; }
+
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .service-card { border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; transition: border-color 0.2s, transform 0.2s; }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .service-icon { width: 40px; height: 40px; background: var(--tag-bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 16px; }
+  .service-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .service-desc { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool-pill { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 8px 18px; font-size: 13px; font-weight: 500; }
+
+  .contact-block { background: var(--black); border-radius: 20px; padding: 64px; text-align: center; color: var(--white); }
+  .contact-block h2 { font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .contact-block p { color: rgba(255,255,255,0.5); font-size: 16px; font-weight: 300; margin-bottom: 36px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+  .contact-link.primary { background: var(--accent); color: white; }
+  .contact-link.secondary { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+  .contact-link:hover { opacity: 0.85; }
+
+  @media (max-width: 768px) {
+    nav, section, .hero { padding-left: 24px; padding-right: 24px; }
+    .hero { grid-template-columns: 1fr; padding-top: 60px; }
+    .hero h1 { font-size: 42px; }
+    .cs-grid, .services-grid { grid-template-columns: 1fr; }
+    .cs-results { grid-template-columns: 1fr 1fr; }
+    .cs-header { grid-template-columns: 1fr; }
+    .cs-number { display: none; }
+    .contact-block { padding: 40px 24px; }
+    .contact-block h2 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Aarush<span>.</span></div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div style="max-width:1100px;margin:0 auto;">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Toronto, ON · Available for hire</div>
+      <h1>Content that <em>moves</em> people.</h1>
+      <p class="hero-desc">Digital Content Strategist & Founder of AARK Media. I help brands grow on TikTok, Instagram, and YouTube Shorts through short-form video, AI-powered workflows, and data-backed creative strategy.</p>
+      <a href="#work" class="hero-cta">See my work ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">380K+</div>
+        <div class="stat-label">Combined video views across client & personal content</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Avg. engagement increase for clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years running AARK Media</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="section-label">Selected Work</div>
+  <div class="section-title">Case Studies</div>
+
+  <!-- CASE STUDY 1: Sustainability Influencer -->
+  <div class="case-study">
+    <div class="cs-header">
+      <div>
+        <div class="cs-type">Case Study 01 — Influencer Content Production</div>
+        <div class="cs-title">Sustainability Creator — High-Quality Reels & Product Promotion That Hit 50K and 30K Views</div>
+        <div class="cs-desc">A sustainability-focused content creator needed production-quality short-form videos for organic growth and paid brand partnership deliverables — without losing their authentic voice.</div>
+        <div class="cs-tags">
+          <span class="tag">Instagram Reels</span>
+          <span class="tag">TikTok</span>
+          <span class="tag">Product Promotion</span>
+          <span class="tag">Short-Form Video</span>
+          <span class="tag">Creative Direction</span>
+          <span class="tag">NLE Editing</span>
+        </div>
+      </div>
+      <div class="cs-number">01</div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-grid">
+        <div>
+          <div class="cs-section-title">The Challenge</div>
+          <div class="cs-text">
+            <p>The creator had a genuine, engaged following built around sustainability content, but their existing videos lacked <strong>production quality and structure</strong> — loose editing, no clear hooks, and inconsistent pacing that caused viewers to drop off early.</p>
+            <p>They also needed to produce <strong>product promotion videos</strong> for brand partnerships that felt native to their feed rather than forced or overly commercial.</p>
+          </div>
+        </div>
+        <div>
+          <div class="cs-section-title">What I Did</div>
+          <div class="cs-text">
+            <p>Produced and edited a series of <strong>high-retention Reels</strong> using NLE software — opening with a strong hook in the first 2 seconds, structuring the middle for watch time, and closing with a clear CTA aligned to each video's goal.</p>
+            <p>For the product promotion videos, I developed a <strong>native-feel script framework</strong> that wove the product naturally into the creator's existing content style, keeping it authentic to their sustainability brand positioning.</p>
+            <p>Applied <strong>colour grading and sound design</strong> to elevate the visual quality and match the warm, earthy aesthetic of the creator's identity.</p>
+          </div>
+        </div>
+        <div>
+          <div class="cs-section-title">My Role</div>
+          <div class="cs-text">
+            <p><strong>Pre-production:</strong> Creative brief, scriptwriting, storyboarding</p>
+            <p><strong>Production:</strong> Direction, filming guidance, asset coordination</p>
+            <p><strong>Post-production:</strong> NLE editing, colour grading, sound design, captions</p>
+            <p><strong>Strategy:</strong> Hook testing, format selection, CTA structure</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section-title">Results</div>
+      <div class="cs-results">
+        <div class="result-item">
+          <div class="result-num">50K</div>
+          <div class="result-label">Views on best-performing Reel</div>
+        </div>
+        <div class="result-item">
+          <div class="result-num">30K</div>
+          <div class="result-label">Views on product promotion video</div>
+        </div>
+        <div class="result-item">
+          <div class="result-num">80K+</div>
+          <div class="result-label">Combined views across the collaboration</div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <strong>Key Takeaway</strong>
+        <p>The 50K video used a pattern-interrupt hook in the first 1.5 seconds — an unconventional opening frame that stopped the scroll. That single structural decision was the biggest driver of the view count difference between this video and previous content on the account.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 2: Personal Brand -->
+  <div class="case-study">
+    <div class="cs-header">
+      <div>
+        <div class="cs-type">Case Study 02 — Personal Brand & Content Experimentation</div>
+        <div class="cs-title">Personal Brand (AARK) — Testing Formats Across Photography, Lifestyle & Meme Content to Understand What Drives Viral Reach</div>
+        <div class="cs-desc">A self-directed content experimentation project testing multiple short-form video formats — photography showcase, day-in-the-life, and meme/comedy — to reverse-engineer what drives organic reach on TikTok and Instagram.</div>
+        <div class="cs-tags">
+          <span class="tag">TikTok</span>
+          <span class="tag">Instagram Reels</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">A/B Testing</span>
+          <span class="tag">Photography</span>
+          <span class="tag">Meme / Trend Content</span>
+        </div>
+      </div>
+      <div class="cs-number">02</div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-grid">
+        <div>
+          <div class="cs-section-title">The Brief</div>
+          <div class="cs-text">
+            <p>Rather than committing to one niche from day one, I used my personal accounts as a <strong>live testing environment</strong> — deliberately experimenting across photography content, day-in-the-life vlogs, and trend-based meme videos to understand the mechanics of reach on each platform.</p>
+            <p>The goal was not vanity metrics, but <strong>actionable insight</strong> I could apply directly to client work.</p>
+          </div>
+        </div>
+        <div>
+          <div class="cs-section-title">What I Tested</div>
+          <div class="cs-text">
+            <p><strong>Format 1 — Photography showcase:</strong> Cinematic transitions, colour-graded photo sequences with ambient sound. Strong aesthetics, modest reach.</p>
+            <p><strong>Format 2 — Day-in-the-life:</strong> Authentic, low-edit lifestyle content. Higher completion rates but slow follower conversion.</p>
+            <p><strong>Format 3 — Meme / trend video:</strong> Leveraged a trending audio and culturally relevant format. Produced the highest-reaching video across all experiments — <strong>300K+ views</strong> — confirming the outsized impact of trend timing and cultural relevance on organic reach.</p>
+          </div>
+        </div>
+        <div>
+          <div class="cs-section-title">What I Learned</div>
+          <div class="cs-text">
+            <p><strong>Reach ≠ retention.</strong> The 300K meme video drove views but not followers — because the content wasn't tied to a consistent identity. Viral moments without a content system don't compound.</p>
+            <p><strong>The real insight:</strong> Sustainable growth requires pairing trend-aware content with a clear niche and consistent posting cadence — which is exactly the system I now build for clients.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section-title">Results</div>
+      <div class="cs-results">
+        <div class="result-item">
+          <div class="result-num">300K+</div>
+          <div class="result-label">Views on best-performing video (meme format)</div>
+        </div>
+        <div class="result-item">
+          <div class="result-num">3</div>
+          <div class="result-label">Distinct content formats tested and analyzed</div>
+        </div>
+        <div class="result-item">
+          <div class="result-num">1 clear</div>
+          <div class="result-label">System built for clients from what didn't work here</div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <strong>Why This Matters for Clients</strong>
+        <p>Most strategists theorize about what works. I've tested it firsthand — including the failures. Understanding why a 300K-view video didn't translate to growth is more valuable than a chart that only shows wins. That's the difference between someone who posts content and someone who builds a content strategy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <div class="section-title">Services</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎬</div>
+      <div class="service-name">Short-Form Video Production</div>
+      <div class="service-desc">End-to-end production for TikTok, Instagram Reels, and YouTube Shorts — scripting, filming, NLE editing, colour grading, and sound design optimized for retention and reach.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <div class="service-name">Social Media Strategy</div>
+      <div class="service-desc">Content pillars, audience segmentation, content calendars, and platform-specific playbooks that give your brand a consistent voice and a clear growth roadmap.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Brand Identity & Creative Direction</div>
+      <div class="service-desc">Visual guidelines, tone of voice development, and creative frameworks that ensure every post feels unmistakably like your brand.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">AI-Enhanced Content Workflows</div>
+      <div class="service-desc">Automation systems using ChatGPT, Jasper, and Midjourney that scale your content output without scaling your workload. Ideation to distribution, streamlined.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-name">Performance Analytics & Reporting</div>
+      <div class="service-desc">Weekly KPI dashboards covering engagement rate, reach, watch time, and follower growth — with clear recommendations so every decision is backed by data.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📣</div>
+      <div class="service-name">Paid Social Campaigns</div>
+      <div class="service-desc">Meta Ads Manager campaign setup, A/B testing, and performance tracking to drive conversions and lower cost-per-acquisition across Instagram and Facebook.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 56px;">
+    <div class="section-label">Tools & Platforms</div>
+    <div class="tools-grid" style="margin-top: 16px;">
+      <span class="tool-pill">TikTok</span><span class="tool-pill">Instagram</span><span class="tool-pill">YouTube Shorts</span>
+      <span class="tool-pill">LinkedIn</span><span class="tool-pill">Meta Ads Manager</span><span class="tool-pill">GA4</span>
+      <span class="tool-pill">ChatGPT</span><span class="tool-pill">Midjourney</span><span class="tool-pill">Jasper</span>
+      <span class="tool-pill">Canva</span><span class="tool-pill">Adobe Premiere</span><span class="tool-pill">CapCut</span>
+      <span class="tool-pill">Notion</span><span class="tool-pill">Hootsuite</span><span class="tool-pill">Later</span>
+      <span class="tool-pill">Figma</span><span class="tool-pill">ClickUp</span>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-block">
+    <h2>Let's work together.</h2>
+    <p>Open to full-time Social Media Manager, Creative Director, and Content Strategist roles — as well as freelance projects.</p>
+    <div class="contact-links">
+      <a href="mailto:aakumar@algomau.ca" class="contact-link primary">✉ aakumar@algomau.ca</a>
+      <a href="https://www.linkedin.com/in/aarush-kumar-a7a330207/" class="contact-link secondary">LinkedIn →</a>
+      <a href="tel:+15197294876" class="contact-link secondary">+1 (519) 729-4876</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
